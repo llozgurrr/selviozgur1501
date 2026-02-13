@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Selvi 💙</title>
+
+  <!-- Fontlar (çok güzel yazı + modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#fff;
+      --muted:rgba(255,255,255,.78);
+      --muted2:rgba(255,255,255,.55);
+
+      --navy:#0b1b46;      /* lacivert */
+      --navy2:#0f2a6b;
+      --pink:#ff4fa1;
+      --pink2:#ff90c8;
+
+      --glass:rgba(255,255,255,.10);
+      --glass2:rgba(255,255,255,.06);
+
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --radius:26px;
+
+      --bgA:#2a0638;
+      --bgB:#0a0f2c;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      overflow:hidden;
+      background:
+        radial-gradient(1100px 700px at 18% 18%, rgba(255,79,161,.16), transparent 55%),
+        radial-gradient(900px 600px at 85% 25%, rgba(15,42,107,.22), transparent 55%),
+        linear-gradient(160deg, var(--bgA), var(--bgB));
+    }
+
+    /* Grain */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.22;
+    }
+    /* Vignette */
+    body::after{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background:radial-gradient(circle at 50% 35%, transparent 35%, rgba(0,0,0,.38) 80%);
+      opacity:.55;
+    }
+
+    .hidden{display:none !important;}
+    .screen{
+      position:fixed; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      padding:22px 18px;
+    }
+    .glow{
+      position:fixed; inset:-40px;
+      background:
+        radial-gradient(850px 450px at 30% 25%, rgba(255,79,161,.14), transparent 65%),
+        radial-gradient(850px 450px at 70% 35%, rgba(11,27,70,.20), transparent 65%);
+      filter:blur(14px);
+      pointer-events:none;
+      opacity:.95;
+    }
+
+    .card{
+      width:min(980px, 92vw);
+      background:linear-gradient(180deg, var(--glass), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      padding:26px 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .titleScript{
+      font-family:"Great Vibes", cursive;
+      font-size:70px;
+      line-height:1;
+      margin:0 0 8px;
+      text-shadow:0 14px 28px rgba(0,0,0,.38);
+    }
+    .titleSerif{
+      font-family:"Playfair Display", serif;
+      font-size:40px;
+      margin:0 0 10px;
+      text-shadow:0 10px 22px rgba(0,0,0,.25);
+    }
+    .subtitle{
+      font-size:15px;
+      color:var(--muted);
+      margin:0 0 18px;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(11,27,70,.35);
+      border:1px solid rgba(15,42,107,.35);
+      color:rgba(255,255,255,.92);
+      font-weight:700;
+      font-size:13px;
+    }
+
+    .btn{
+      border:none;
+      padding:12px 16px;
+      border-radius:14px;
+      cursor:pointer;
+      color:white;
+      background:linear-gradient(135deg, var(--navy), var(--navy2));
+      box-shadow:0 12px 28px rgba(11,27,70,.35);
+      font-weight:800;
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .btn:hover{transform:translateY(-1px); filter:brightness(1.05);}
+    .btn:active{transform:translateY(0) scale(.98);}
+
+    /* ========== 1) SELVİ SEÇİM (TEK) ========== */
+    .chooseWrap{display:flex; justify-content:center;}
+    .person{
+      width:min(420px, 92vw);
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      padding:18px;
+      cursor:pointer;
+      transition:.22s ease;
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+    }
+    .person:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.18);}
+    .person::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(340px 190px at 30% 25%, rgba(255,79,161,.16), transparent 60%),
+        radial-gradient(340px 190px at 75% 65%, rgba(11,27,70,.18), transparent 60%);
+      opacity:.95;
+      pointer-events:none;
+    }
+    .avatar{
+      width:92px; height:92px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.18);
+      box-shadow:0 16px 32px rgba(0,0,0,.38);
+      object-fit:cover;
+      display:block;
+      margin:0 auto 12px;
+      position:relative; z-index:1;
+    }
+    .pName{
+      font-family:"Playfair Display", serif;
+      font-size:28px;
+      margin:0;
+      position:relative; z-index:1;
+    }
+    .pSmall{
+      color:rgba(255,255,255,.75);
+      margin:8px 0 0;
+      font-size:13px;
+      position:relative; z-index:1;
+    }
+
+    /* ========== 2) ŞİFRE ========== */
+    .lockIcon{
+      width:56px; height:56px;
+      display:grid; place-items:center;
+      margin:0 auto 10px;
+      border-radius:18px;
+      background:rgba(11,27,70,.40);
+      border:1px solid rgba(15,42,107,.35);
+      box-shadow:0 14px 30px rgba(11,27,70,.25);
+      font-size:26px;
+    }
+    .pwRow{display:flex; gap:10px; justify-content:center; margin-top:10px; flex-wrap:wrap;}
+    .pwInput{
+      width:min(420px, 88vw);
+      padding:14px 16px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.22);
+      color:white;
+      outline:none;
+      font-size:16px;
+      letter-spacing:2px;
+      text-align:center;
+      transition:border-color .2s ease, transform .2s ease;
+    }
+    .pwHint{margin-top:8px; color:rgba(255,255,255,.75); font-size:13px;}
+    .shake{animation:shake .45s ease; border-color:rgba(255,79,161,.95)!important;}
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-6px)}
+      80%{transform:translateX(6px)}
+    }
+
+    /* ========== SLIDER ========== */
+    .sliderScreen{padding:0;}
+    .topBar{
+      position:fixed; top:10px; left:0; right:0;
+      display:flex; justify-content:center;
+      z-index:30;
+      pointer-events:none;
+    }
+    .dots{
+      pointer-events:auto;
+      display:flex; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(0,0,0,.20);
+      border:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:.2s ease;cursor:pointer;}
+    .dot.active{background:var(--pink); box-shadow:0 0 0 4px rgba(255,79,161,.18);}
+
+    .navArrows{
+      position:fixed; inset:0;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 10px;
+      pointer-events:none;
+      z-index:25;
+    }
+    .arrow{
+      pointer-events:auto;
+      width:44px;height:44px;border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      backdrop-filter: blur(10px);
+      color:white;
+      cursor:pointer;
+      display:grid; place-items:center;
+      font-size:18px;
+    }
+
+    .slider{width:100%;height:100%;display:flex;overflow:hidden;touch-action:pan-y;}
+    .track{height:100%;display:flex;width:100%;transform:translateX(0);transition:transform .55s cubic-bezier(.2,.9,.2,1);}
+    .slide{width:100%;height:100%;flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:22px 18px;}
+    .slide .card{max-width:980px}
+
+    .big{
+      font-family:"Playfair Display",serif;
+      font-size:38px;
+      margin:0 0 10px;
+    }
+    .tiny{color:var(--muted2);font-size:13px;margin-top:12px;}
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;will-change:transform,opacity;}
+    .reveal.in{opacity:1;transform:translateY(0);}
+
+    /* ========== Mesaj geliyor sahnesi ========== */
+    .chatShell{
+      margin-top:10px;
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.26);
+      box-shadow:0 18px 46px rgba(0,0,0,.32);
+    }
+    .chatTop{
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:rgba(11,27,70,.38);
+      border-bottom:1px solid rgba(15,42,107,.30);
+    }
+    .chatTop .name{
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .typing{
+      font-size:12px;
+      color:rgba(255,255,255,.75);
+      display:flex; align-items:center; gap:8px;
+    }
+    .dotsTyping{
+      display:inline-flex; gap:3px;
+    }
+    .dotsTyping span{
+      width:5px;height:5px;border-radius:50%;
+      background:rgba(255,255,255,.7);
+      animation:dot 1s infinite ease-in-out;
+      opacity:.7;
+    }
+    .dotsTyping span:nth-child(2){animation-delay:.12s}
+    .dotsTyping span:nth-child(3){animation-delay:.24s}
+    @keyframes dot{
+      0%,100%{transform:translateY(0); opacity:.5}
+      50%{transform:translateY(-3px); opacity:1}
+    }
+
+    .chatBody{
+      padding:14px;
+      min-height:210px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .bubble{
+      max-width:85%;
+      padding:12px 12px;
+      border-radius:16px;
+      font-size:14px;
+      line-height:1.45;
+      opacity:0;
+      transform:translateY(10px);
+      animation:bIn .55s ease forwards;
+    }
+    @keyframes bIn{
+      to{opacity:1; transform:translateY(0)}
+    }
+    .me{
+      align-self:flex-end;
+      background:linear-gradient(135deg, rgba(255,79,161,.85), rgba(255,144,200,.70));
+      box-shadow:0 14px 34px rgba(255,79,161,.16);
+    }
+    .them{
+      align-self:flex-start;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    /* ========== Sayaç (daha güzel) ========== */
+    .counterBox{
+      margin-top:14px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .countItem{
+      min-width:100px;
+      padding:14px 12px;
+      border-radius:20px;
+      background:rgba(11,27,70,.32);
+      border:1px solid rgba(15,42,107,.32);
+      box-shadow:0 16px 34px rgba(11,27,70,.16);
+      position:relative;
+      overflow:hidden;
+    }
+    .countItem::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:radial-gradient(140px 80px at 25% 20%, rgba(255,79,161,.14), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .countNum{font-family:"Playfair Display",serif;font-size:28px;line-height:1; position:relative;}
+    .countLbl{margin-top:6px;font-size:12px;color:rgba(255,255,255,.72);letter-spacing:.3px; position:relative;}
+
+    /* ========== Harita slot ========== */
+    .mapWrap{
+      margin-top:14px;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:0 18px 40px rgba(0,0,0,.25);
+      background:rgba(0,0,0,.20);
+    }
+    .mapWrap img{width:100%;display:block;height:auto;}
+    .mapNote{
+      padding:10px 12px;
+      font-size:13px;
+      color:rgba(255,255,255,.80);
+      background:rgba(0,0,0,.25);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    /* ========== Spotify + EKG ========== */
+    .spotify{
+      margin-top:14px;
+      background:rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 18px 48px rgba(0,0,0,.35);
+    }
+    .spTop{display:flex;gap:14px;padding:14px;align-items:center;}
+    .cover{
+      width:86px;height:86px;border-radius:18px;object-fit:cover;
+      border:1px solid rgba(255,255,255,.12);
+      flex:0 0 auto;
+    }
+    .spMeta{flex:1 1 auto;text-align:left;}
+    .songName{font-weight:900;letter-spacing:.2px;margin:0;font-size:18px;}
+    .artist{margin:4px 0 0;color:rgba(255,255,255,.70);font-size:13px;}
+    .playBtn{
+      width:56px;height:56px;border-radius:50%;
+      border:none;cursor:pointer;
+      background:linear-gradient(135deg,#17e37a,#19c06a);
+      color:#06120b;font-weight:900;font-size:16px;
+      box-shadow:0 16px 34px rgba(23,227,122,.20);
+      transition:.2s ease;
+    }
+    .playBtn:active{transform:scale(.96)}
+    .bar{padding:0 14px 16px;}
+    .range{width:100%; accent-color:#19c06a;}
+    .timeRow{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.70);margin-top:6px;}
+
+    .ekgWrap{padding:12px 14px 16px;border-top:1px solid rgba(255,255,255,.08);}
+    .ekgFrame{
+      height:56px;border-radius:14px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      overflow:hidden; position:relative;
+    }
+    .ekgSvg{position:absolute; inset:-2px -40px -2px -40px; width:calc(100% + 80px); height:calc(100% + 4px);}
+    .ekgPath{
+      fill:none;
+      stroke:#ff3b8d;
+      stroke-width:3.2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      filter:drop-shadow(0 0 8px rgba(255,59,141,.35));
+      stroke-dasharray:420;
+      stroke-dashoffset:0;
+      animation:ekgMove 2.4s linear infinite;
+    }
+    @keyframes ekgMove{from{stroke-dashoffset:0}to{stroke-dashoffset:-420}}
+
+    /* ========== WhatsApp 5 foto galeri ========== */
+    .waGallery{
+      margin-top:14px;
+      display:flex;
+      gap:12px;
+      overflow:auto;
+      scroll-snap-type:x mandatory;
+      padding-bottom:10px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .waGallery::-webkit-scrollbar{height:8px}
+    .waGallery::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12); border-radius:999px}
+    .waSlide{
+      flex:0 0 82%;
+      max-width:460px;
+      min-width:260px;
+      scroll-snap-align:center;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.30);
+      box-shadow:0 16px 40px rgba(0,0,0,.25);
+      position:relative;
+    }
+    .waSlide img{width:100%;height:auto;display:block;object-fit:cover;}
+    .waCap{
+      position:absolute; left:12px; bottom:10px;
+      background:rgba(11,27,70,.55);
+      border:1px solid rgba(15,42,107,.35);
+      color:rgba(255,255,255,.92);
+      font-weight:800;
+      padding:8px 10px;
+      border-radius:14px;
+      font-size:12px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ========== Video ========== */
+    .videoWrap{
+      margin-top:14px;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.32);
+      box-shadow:0 18px 44px rgba(0,0,0,.32);
+    }
+    video{width:100%;display:block;background:black;}
+    .videoUnder{padding:12px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:14px;}
+
+    /* ========== Modallar ========== */
+    .modal{
+      position:fixed; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      padding:18px;
+      background:rgba(0,0,0,.72);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      opacity:0;
+      pointer-events:none;
+      transition:.45s ease;
+      z-index:60;
+    }
+    .modal.show{
+      opacity:1;
+      pointer-events:auto;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .modalCard{
+      width:min(820px, 92vw);
+      max-height:84vh;
+      overflow:auto;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:0 26px 75px rgba(0,0,0,.55);
+      transform:translateY(14px) scale(.97);
+      transition:.45s ease;
+      position:relative;
+    }
+    .modal.show .modalCard{transform:translateY(0) scale(1)}
+    .modalHead{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+    }
+    .mhTitle{
+      font-family:"Playfair Display",serif;
+      font-size:18px;
+      letter-spacing:.2px;
+      font-weight:800;
+    }
+    .xBtn{
+      border:none;
+      cursor:pointer;
+      width:38px; height:38px;
+      border-radius:12px;
+      background:rgba(255,255,255,.08);
+      color:white;
+      font-size:18px;
+    }
+    .modalBody{padding:18px 16px 20px;color:rgba(255,255,255,.90);}
+    .modalBtn{
+      margin-top:12px;
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:none;
+      cursor:pointer;
+      font-weight:900;
+      color:white;
+      background:linear-gradient(135deg, var(--pink), var(--pink2));
+      box-shadow:0 18px 44px rgba(255,79,161,.22);
+    }
+
+    /* ========== Uzun not (SİYAH + romantik zoom + fade) ========== */
+    #noteModal{
+      background:rgba(0,0,0,.80);
+    }
+    #noteModal .modalCard{
+      background:#000;
+      border:1px solid rgba(15,42,107,.26);
+      box-shadow:0 30px 90px rgba(0,0,0,.70);
+    }
+    #noteModal .modalHead{
+      background:rgba(11,27,70,.42);
+      border-bottom:1px solid rgba(15,42,107,.25);
+    }
+    #noteModal .modalBody{
+      padding:22px 18px 26px;
+    }
+
+    /* arka blur artış + kart zoom */
+    #noteModal.show{backdrop-filter: blur(18px);}
+    #noteModal .modalCard{
+      transform:translateY(16px) scale(.95);
+      opacity:0;
+    }
+    #noteModal.show .modalCard{
+      transform:translateY(0) scale(1);
+      opacity:1;
+      transition:transform .55s ease, opacity .55s ease;
+    }
+
+    .noteText{
+      font-family:"Playfair Display",serif;
+      line-height:1.92;
+      font-size:16px;
+      color:rgba(255,255,255,.92);
+      white-space:pre-line; /* ENTER satır atlatır */
+    }
+    .noteText b{color:#bcd0ff;} /* lacivertimsi vurgular */
+    .noteDivider{
+      height:1px;
+      margin:14px 0;
+      background:linear-gradient(90deg, transparent, rgba(15,42,107,.55), transparent);
+      opacity:.9;
+    }
+
+    /* Final kalp */
+    .finalHeart{
+      width:120px; height:120px;
+      border-radius:34px;
+      display:grid; place-items:center;
+      margin:16px auto 0;
+      cursor:pointer;
+      background:rgba(11,27,70,.40);
+      border:1px solid rgba(15,42,107,.35);
+      box-shadow:0 18px 44px rgba(11,27,70,.22);
+      transition:.2s ease;
+      user-select:none;
+    }
+    .finalHeart:hover{transform:translateY(-2px)}
+    .finalHeart span{font-size:58px; animation:beat 1.35s ease-in-out infinite;}
+    @keyframes beat{
+      0%,100%{transform:scale(1)}
+      45%{transform:scale(1.18)}
+    }
+
+    /* Kalp patlama partiküller */
+    #heartsLayer{position:fixed; inset:0; pointer-events:none; z-index:80;}
+    .pHeart{
+      position:absolute;
+      font-size:18px;
+      will-change:transform,opacity;
+      animation:fly 900ms ease-out forwards;
+      filter:drop-shadow(0 10px 10px rgba(0,0,0,.25));
+    }
+    @keyframes fly{
+      from{transform:translate(0,0) scale(1); opacity:1}
+      to{transform:translate(var(--dx), var(--dy)) scale(.4); opacity:0}
+    }
+
+    @media (max-width:420px){
+      .titleScript{font-size:58px}
+      .titleSerif{font-size:34px}
+      .big{font-size:32px}
+      .card{padding:22px 18px}
+      .waSlide{flex-basis:88%}
+    }
+/* ÇOCUKLUK FOTO */
+.childhoodSlide{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+}
+
+.photoContainer{
+  position:relative;
+  max-width:500px;
+  width:100%;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+
+.childPhoto{
+  width:100%;
+  display:block;
+  transition:transform 6s ease;
+}
+
+.photoContainer:hover .childPhoto{
+  transform:scale(1.08);
+}
+
+/* Siyah gradient */
+.photoContainer::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.2));
+}
+
+/* Yazı */
+.overlayText{
+  position:absolute;
+  bottom:30px;
+  left:20px;
+  right:20px;
+  color:white;
+  z-index:2;
+  backdrop-filter:blur(6px);
+  padding:20px;
+  border-radius:15px;
+  background:rgba(0,0,0,0.4);
+  animation:fadeUp 1.8s ease forwards;
+  opacity:0;
+  transform:translateY(20px);
+}
+
+.overlayText h2{
+  font-family:'Playfair Display', serif;
+  font-size:24px;
+  margin-bottom:10px;
+  color:#0a1f44; /* lacivert */
+}
+
+.overlayText p{
+  font-size:14px;
+  opacity:0.9;
+}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+  </style>
+</head>
+
+<body>
+  <div class="glow"></div>
+  <div id="heartsLayer"></div>
+
+  <!-- 1) Selvi seç -->
+  <div class="screen" id="chooseScreen">
+    <div class="card reveal" id="chooseCard" style="text-align:center;">
+      <div class="titleScript">Özgür &amp; Selvi</div>
+      <div class="subtitle">Devam etmek için <b>Selvi</b>’ye dokun…</div>
+
+      <div class="chooseWrap">
+        <div class="person" id="pickSelvi" role="button" aria-label="Selvi">
+          <!-- DEĞİŞTİR: Selvi avatar foto -->
+          <img class="avatar" src="https://files.catbox.moe/orzty8.JPG" alt="Selvi">
+          <div class="pName">Selvi</div>
+          <div class="pSmall">💙</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <span class="pill">“aşk tesadüfleri sever… sen tesadüflerin en güzelisin”</span>
+      </div>
+
+      <div class="tiny">Dokun 💙</div>
+    </div>
+  </div>
+
+  <!-- 2) Şifre -->
+  <div class="screen hidden" id="passScreen">
+    <div class="card reveal" id="passCard" style="text-align:center;">
+      <div class="lockIcon">🔒</div>
+      <div class="titleSerif">Özel Bir Gün</div>
+      <div class="subtitle">İpucu: <b>Çıkma Tarihimiz</b></div>
+
+      <input id="pwInput" class="pwInput" type="password" inputmode="numeric"
+             placeholder="" autocomplete="off">
+
+      <div class="pwRow">
+        <button class="btn" id="enterBtn">Giriş</button>
+      </div>
+
+      <div class="pwHint" id="pwHint">💗</div>
+    </div>
+  </div>
+
+  <!-- 3) Slider -->
+  <div class="screen sliderScreen hidden" id="sliderScreen">
+    <div class="topBar"><div class="dots" id="dots"></div></div>
+
+    <div class="navArrows">
+      <button class="arrow" id="prevBtn" aria-label="Önceki">‹</button>
+      <button class="arrow" id="nextBtn" aria-label="Sonraki">›</button>
+    </div>
+
+    <div class="slider" id="slider">
+      <div class="track" id="track">
+
+        <!-- Slide 1: Mesaj geliyor -->
+        <section class="slide">
+          <div class="card">
+            <div class="big reveal">Mesaj geliyor…</div>
+            <div class="subtitle reveal">“Özgür yazıyor…”</div>
+
+            <div class="chatShell reveal">
+              <div class="chatTop">
+                <div class="name">Özgür</div>
+                <div class="typing" id="typingRow">
+                  yazıyor
+                  <span class="dotsTyping"><span></span><span></span><span></span></span>
+                </div>
+              </div>
+
+              <div class="chatBody" id="chatBody">
+                <!-- Mesajlar JS ile tek tek düşecek -->
+              </div>
+            </div>
+
+            <div class="tiny reveal">Kaydır →</div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Sayaç -->
+        <section class="slide">
+          <div class="card">
+            <div class="big reveal">Bizim Zamanımız</div>
+            <div class="subtitle reveal">15 Ocak 2026’dan beri…</div>
+
+            <div class="counterBox reveal">
+              <div class="countItem">
+                <div class="countNum" id="cDays">0</div>
+                <div class="countLbl">Gün</div>
+              </div>
+              <div class="countItem">
+                <div class="countNum" id="cHours">00</div>
+                <div class="countLbl">Saat</div>
+              </div>
+              <div class="countItem">
+                <div class="countNum" id="cMins">00</div>
+                <div class="countLbl">Dakika</div>
+              </div>
+              <div class="countItem">
+                <div class="countNum" id="cSecs">00</div>
+                <div class="countLbl">Saniye</div>
+              </div>
+            </div>
+
+            <div class="tiny reveal">Bu sayaç, “biz” oldukça akıyor…</div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Harita -->
+        <section class="slide">
+          <div class="card">
+            <div class="big reveal">Sen En Yakın Hisettiğimsin.</div>
+            <div class="subtitle reveal">Mesafeler Sevmeye Engel Değildir.</div>
+
+            <div class="mapWrap reveal">
+              <!-- DEĞİŞTİR: Harita görselini koy (kalpli çizgi) -->
+              <img src="https://files.catbox.moe/5fektn.PNG" alt="Harita">
+              <div class="mapNote">
+            </div>
+
+            <div class="tiny reveal">Kaydır →</div>
+          </div>
+        </section>
+
+<!-- ÇOCUKLUK FOTO SLIDE -->
+<section class="slide childhoodSlide">
+  <div class="photoContainer">
+
+    <!-- FOTOĞRAF LİNKİNİ BURAYA KOY -->
+    <img src="https://files.catbox.moe/gr1bgg.jpg" alt="Çocukluk Fotoğrafımız" class="childPhoto">
+
+    <div class="overlayText">
+      <h2>Bazı ruhlar evvelden aşinadır birbirine… 💙</h2>
+      <p>💙</p>
+    </div>
+
+  </div>
+</section>
+
+        <!-- Slide 4: Şarkı + EKG -->
+        <section class="slide">
+          <div class="card">
+            <div class="big reveal">Bizim Şarkımız</div>
+            <div class="subtitle reveal">İkinci Bahar Yaşıyor Ömrüm...</div>
+
+            <div class="spotify reveal">
+              <div class="spTop">
+                <!-- DEĞİŞTİR: Kapak görsel -->
+                <img class="cover" src="https://files.catbox.moe/gr1bgg.jpg" alt="Kapak">
+
+                <div class="spMeta">
+                  <!-- DEĞİŞTİR: şarkı adı / sanatçı -->
+                  <p class="songName" id="songName">İkinci Bahar</p>
+                  <p class="artist" id="artistName">Sezen Aksu</p>
+                </div>
+
+                <button class="playBtn" id="playBtn">▶</button>
+              </div>
+
+              <div class="bar">
+                <input class="range" id="seek" type="range" min="0" max="100" value="0">
+                <div class="timeRow">
+                  <span id="tNow">0:00</span>
+                  <span id="tDur">0:00</span>
+                </div>
+              </div>
+
+              <div class="ekgWrap">
+                <div class="ekgFrame">
+                  <svg class="ekgSvg" viewBox="0 0 900 120" preserveAspectRatio="none">
+                    <path class="ekgPath" d="M0,70 L60,70 L85,70 L100,40 L115,92 L135,70 L165,70
+                    L205,70 L220,25 L235,108 L255,70 L290,70
+                    L330,70 L350,50 L370,70 L410,70
+                    L460,70 L480,35 L500,100 L520,70 L560,70
+                    L620,70 L640,55 L660,70 L720,70
+                    L760,70 L780,40 L800,92 L820,70 L900,70"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- DEĞİŞTİR: MP3 link -->
+              <audio id="audio" preload="metadata">
+                <source src="https://files.catbox.moe/4ih581.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+
+            <div class="tiny reveal">Kaydır →</div>
+          </div>
+        </section>
+
+        <!-- Slide 5: WhatsApp 5 foto -->
+        <section class="slide">
+          <div class="card">
+            <div class="big reveal">WhatsApp Anıları</div>
+            <div class="subtitle reveal">Sağa kaydır… (5 foto)</div>
+
+            <div class="waGallery reveal">
+              <!-- DEĞİŞTİR: 5 WhatsApp foto linki -->
+              <div class="waSlide"><img src="https://files.catbox.moe/j2iscr.JPG" alt="WA 1"><div class="waCap">1/5</div></div>
+              <div class="waSlide"><img src="https://files.catbox.moe/641p4z.JPG" alt="WA 2"><div class="waCap">2/5</div></div>
+              <div class="waSlide"><img src="https://files.catbox.moe/k1uy4f.JPG" alt="WA 3"><div class="waCap">3/5</div></div>
+              <div class="waSlide"><img src="https://files.catbox.moe/jbnu0o.JPG" alt="WA 4"><div class="waCap">4/5</div></div>
+              <div class="waSlide"><img src="https://files.catbox.moe/gyt9j2.JPG" alt="WA 5"><div class="waCap">5/5</div></div>
+            </div>
+
+            <div class="tiny reveal">Her mesajın bir sarılma gibi…</div>
+          </div>
+        </section>
+
+        <!-- Slide 6: Video -->
+        <section class="slide">
+          <div class="card">
+            <div class="big reveal">Kısa Video</div>
+            <div class="subtitle reveal">Bittiğinde bir sürpriz çıkacak…</div>
+
+            <div class="videoWrap reveal">
+              <!-- DEĞİŞTİR: video link (mp4) -->
+              <video id="loveVideo" controls playsinline preload="metadata" poster="https://files.catbox.moe/qzt9ha.png">
+                <source src="https://files.catbox.moe/a4k3t2.mp4" type="video/mp4">
+              </video>
+              <div class="videoUnder">Video bitince sürpriz açılacak 💙</div>
+            </div>
+
+            <div class="tiny reveal">Kaydır →</div>
+          </div>
+        </section>
+
+        <!-- Slide 7: Final kalp -->
+        <section class="slide">
+          <div class="card">
+            <div class="big reveal">Selvi…</div>
+            <div class="subtitle reveal">Kalbe dokun. Sana yazdığım uzun not açılacak.</div>
+
+            <div class="finalHeart reveal" id="finalHeart" role="button" aria-label="Kalp">
+              <span>💙</span>
+            </div>
+
+            <div class="tiny reveal">Bu kalp sadece senin için.</div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Video bitince sürpriz -->
+  <div class="modal" id="surpriseModal" aria-hidden="true">
+    <div class="modalCard" style="background:rgba(0,0,0,.55);">
+      <div class="modalHead">
+        <div class="mhTitle">💙 Bir Sürpriz</div>
+        <button class="xBtn" id="closeSurprise">✕</button>
+      </div>
+      <div class="modalBody">
+        <div style="font-family:'Playfair Display',serif; font-size:18px; line-height:1.7;">
+          Video bitti… ama bizim hikâyemiz bitmiyor.
+          <div class="noteDivider"></div>
+          Hazır mısın?
+        </div>
+        <button class="modalBtn" id="goFinal">Kalbe git</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Uzun not modal (SİYAH) -->
+  <div class="modal" id="noteModal" aria-hidden="true">
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="mhTitle">Birtanem💙</div>
+        <button class="xBtn" id="closeNote">✕</button>
+      </div>
+      <div class="modalBody">
+      Seni anlatmaya kelimeler yetmiyor…
+Ne söylesem eksik kalıyor, ne yazsam içimdeki duyguyu tam anlatamıyor.
+
+Sen bana o kadar iyi geldin ki…
+Sanki yıllardır içimde eksik olan bir parçayı bulmuş gibiyim.
+Yaralarımı fark etmeden iyileştirdin,
+Karanlık yanlarımı ışığınla aydınlattın.
+
+Seninle yazışırken bile kalbim başka atıyor.
+Bir mesajın, bir kelimen, hatta bir noktan bile yüzümde istemsiz bir gülümseme bırakıyor.
+Sen bana gelen en güzel hediyesin…
+Hayatımın en kıymetli sürprizisin.
+
+Senden önce hayat sanki renksizdi, eksikti, sessizdi.
+Ama sen geldin…
+Ve her şey değişti.
+Hayatım seninle güzelleşti, anlam kazandı.
+
+Bana yaşattığın o saf, o tertemiz duygular için…
+Her gün yeniden sevdiren kalbin için…
+Yanımda oluşun, varlığın, sevgini hissettirişin için
+Sana sonsuz teşekkür ederim yavrum.
+
+Son nefesime kadar seni sevmeye devam edeceğim.
+Bu hayatta gerçekten ihtiyacım olan tek şey sensin.
+Seninle gülmek,
+Seninle ağlamak,
+Her şeyi seninle yaşamak istiyorum.
+
+İyi günde de kötü günde de,
+Elini hiç bırakmayacağıma söz veriyorum.
+Yanında olacağım, kalbimin en derin yeriyle.
+
+Sen benim dualarımın kabulüsün.
+Sen benim ailemsin.
+Sen benim huzurumsun.
+
+İyi ki hayatıma girdin…
+İyi ki benim oldun…
+İyi ki varsın bir tanem.
+
+Seni çok seviyorum… hem de kelimelerin yetmeyeceği kadar. 🤍
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   AYARLAR
+========================= */
+const CORRECT_PASSWORD = "15012026";
+const START_DATE = new Date("2026-01-15T00:00:00");
+
+/* =========================
+   EKRANLAR
+========================= */
+const chooseScreen = document.getElementById("chooseScreen");
+const passScreen   = document.getElementById("passScreen");
+const sliderScreen = document.getElementById("sliderScreen");
+
+const chooseCard = document.getElementById("chooseCard");
+const passCard   = document.getElementById("passCard");
+
+const pickSelvi = document.getElementById("pickSelvi");
+const pwInput   = document.getElementById("pwInput");
+const enterBtn  = document.getElementById("enterBtn");
+
+function revealNow(el){ requestAnimationFrame(()=>el.classList.add("in")); }
+revealNow(chooseCard);
+
+pickSelvi.addEventListener("click", ()=>{
+  burstAt(window.innerWidth/2, window.innerHeight/2, 20);
+  chooseScreen.classList.add("hidden");
+  passScreen.classList.remove("hidden");
+  revealNow(passCard);
+  setTimeout(()=>pwInput.focus(), 250);
+});
+
+/* Şifre */
+function wrong(){
+  pwInput.classList.remove("shake");
+  void pwInput.offsetWidth;
+  pwInput.classList.add("shake");
+  burstAt(window.innerWidth/2, window.innerHeight/2, 10, true);
+}
+function checkPassword(){
+  const v = (pwInput.value || "").trim();
+  if(v === CORRECT_PASSWORD){
+    passScreen.classList.add("hidden");
+    sliderScreen.classList.remove("hidden");
+    initSlider();
+    initCounter();
+    setupReveals();
+    startChatScene();
+    burstAt(window.innerWidth/2, window.innerHeight/2, 26);
+  }else{
+    wrong();
+  }
+}
+enterBtn.addEventListener("click", checkPassword);
+pwInput.addEventListener("keydown", (e)=>{ if(e.key==="Enter") checkPassword(); });
+
+/* =========================
+   SLIDER
+========================= */
+const track = document.getElementById("track");
+const slider = document.getElementById("slider");
+const dotsWrap = document.getElementById("dots");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let index = 0;
+let slideCount = 0;
+let dragging = false;
+let startX = 0;
+let lastX  = 0;
+
+function initSlider(){
+  slideCount = document.querySelectorAll(".slide").length;
+  dotsWrap.innerHTML = "";
+  for(let i=0;i<slideCount;i++){
+    const d = document.createElement("div");
+    d.className = "dot" + (i===0 ? " active":"");
+    d.addEventListener("click", ()=>goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  update();
+}
+
+function goTo(i){
+  index = Math.max(0, Math.min(slideCount-1, i));
+  update();
+}
+function update(){
+  track.style.transform = `translateX(${-index*100}%)`;
+  [...dotsWrap.children].forEach((d, i)=>d.classList.toggle("active", i===index));
+}
+prevBtn.addEventListener("click", ()=>goTo(index-1));
+nextBtn.addEventListener("click", ()=>goTo(index+1));
+
+/* Touch swipe */
+slider.addEventListener("touchstart",(e)=>{
+  dragging = true;
+  startX = e.touches[0].clientX;
+  lastX = startX;
+},{passive:true});
+
+slider.addEventListener("touchmove",(e)=>{
+  if(!dragging) return;
+  lastX = e.touches[0].clientX;
+},{passive:true});
+
+slider.addEventListener("touchend",()=>{
+  if(!dragging) return;
+  dragging = false;
+  const dx = lastX - startX;
+  if(Math.abs(dx) > 40){
+    if(dx < 0) goTo(index+1);
+    else goTo(index-1);
+  }
+});
+
+/* Klavye */
+window.addEventListener("keydown",(e)=>{
+  if(sliderScreen.classList.contains("hidden")) return;
+  if(e.key==="ArrowRight") goTo(index+1);
+  if(e.key==="ArrowLeft") goTo(index-1);
+});
+
+/* Mouse teker (PC) */
+let wheelLock=false;
+window.addEventListener("wheel",(e)=>{
+  if(sliderScreen.classList.contains("hidden")) return;
+  if(wheelLock) return;
+  wheelLock=true;
+  setTimeout(()=>wheelLock=false, 450);
+  if(e.deltaY>0) goTo(index+1);
+  else goTo(index-1);
+},{passive:true});
+
+/* =========================
+   REVEAL
+========================= */
+function setupReveals(){
+  const els = document.querySelectorAll(".slide .reveal");
+  els.forEach(el=>el.classList.remove("in"));
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  }, {threshold:0.18});
+  els.forEach(el=>io.observe(el));
+}
+
+/* =========================
+   CHAT SCENE (Mesaj)
+========================= */
+const chatBody = document.getElementById("chatBody");
+const typingRow = document.getElementById("typingRow");
+
+/* DEĞİŞTİR: Buraya istediğin kadar mesaj ekle */
+const CHAT_MESSAGES = [
+  {side:"me",   text:"Seni kaybetmekten korkuyorum…"},
+  {side:"me",   text:"Sen beni İyileştiriyorsun."},
+  {side:"me",   text:"Seninle yazışırken kalbim başka atıyor."},
+  {side:"me",   text:"Bir kelimen bile yüzümde gülümseme bırakıyor."},
+  {side:"me",   text:"İyi günde de kötü günde de… yanında olacağım."},
+  {side:"me",   text:"Seni çok seviyorum, Yavrum… 💙"}
+];
+
+let chatStarted=false;
+function startChatScene(){
+  if(chatStarted) return;
+  chatStarted=true;
+  chatBody.innerHTML = "";
+  typingRow.classList.remove("hidden");
+
+  let t = 700;
+  CHAT_MESSAGES.forEach((m, i)=>{
+    setTimeout(()=>{
+      // son mesajdan önce typing kapat
+      if(i === CHAT_MESSAGES.length-1){
+        typingRow.style.opacity = ".6";
+      }
+      const b = document.createElement("div");
+      b.className = "bubble " + (m.side==="me" ? "me" : "them");
+      b.style.animationDelay = "0ms";
+      b.textContent = m.text;
+      chatBody.appendChild(b);
+      burstAt(window.innerWidth/2, window.innerHeight/2, 6, true);
+      // en alta kaydır
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }, t);
+    t += 900;
+  });
+
+  setTimeout(()=>{ typingRow.style.display="none"; }, t+400);
+}
+
+/* =========================
+   COUNTER
+========================= */
+let counterTimer=null;
+function pad2(n){return String(n).padStart(2,"0")}
+function initCounter(){
+  const cDays  = document.getElementById("cDays");
+  const cHours = document.getElementById("cHours");
+  const cMins  = document.getElementById("cMins");
+  const cSecs  = document.getElementById("cSecs");
+
+  if(counterTimer) clearInterval(counterTimer);
+  function tick(){
+    const now = new Date();
+    let diff = now - START_DATE;
+    if(diff < 0) diff = 0;
+
+    const s = Math.floor(diff/1000);
+    const days = Math.floor(s/86400);
+    const hours = Math.floor((s%86400)/3600);
+    const mins = Math.floor((s%3600)/60);
+    const secs = s%60;
+
+    cDays.textContent  = days;
+    cHours.textContent = pad2(hours);
+    cMins.textContent  = pad2(mins);
+    cSecs.textContent  = pad2(secs);
+  }
+  tick();
+  counterTimer = setInterval(tick, 1000);
+}
+
+/* =========================
+   SPOTIFY PLAYER
+========================= */
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const seek = document.getElementById("seek");
+const tNow = document.getElementById("tNow");
+const tDur = document.getElementById("tDur");
+
+function fmt(t){
+  if(!isFinite(t)) return "0:00";
+  const m = Math.floor(t/60);
+  const s = Math.floor(t%60);
+  return `${m}:${String(s).padStart(2,"0")}`;
+}
+
+playBtn.addEventListener("click", async ()=>{
+  try{
+    if(audio.paused){
+      await audio.play();
+      playBtn.textContent = "❚❚";
+    }else{
+      audio.pause();
+      playBtn.textContent = "▶";
+    }
+  }catch(err){
+    playBtn.textContent = "▶";
+  }
+});
+audio.addEventListener("loadedmetadata", ()=>{ tDur.textContent = fmt(audio.duration); });
+audio.addEventListener("timeupdate", ()=>{
+  tNow.textContent = fmt(audio.currentTime);
+  if(isFinite(audio.duration)) seek.value = (audio.currentTime / audio.duration) * 100;
+});
+audio.addEventListener("ended", ()=>{ playBtn.textContent = "▶"; });
+seek.addEventListener("input", ()=>{
+  if(isFinite(audio.duration)) audio.currentTime = (seek.value/100) * audio.duration;
+});
+
+/* =========================
+   VIDEO -> SURPRISE
+========================= */
+const loveVideo = document.getElementById("loveVideo");
+const surpriseModal = document.getElementById("surpriseModal");
+const closeSurprise = document.getElementById("closeSurprise");
+const goFinalBtn = document.getElementById("goFinal");
+
+function openModal(m){ m.classList.add("show"); m.setAttribute("aria-hidden","false"); }
+function closeModal(m){ m.classList.remove("show"); m.setAttribute("aria-hidden","true"); }
+
+loveVideo.addEventListener("ended", ()=>{
+  openModal(surpriseModal);
+  burstAt(window.innerWidth/2, window.innerHeight/2, 30);
+});
+closeSurprise.addEventListener("click", ()=>closeModal(surpriseModal));
+surpriseModal.addEventListener("click",(e)=>{ if(e.target===surpriseModal) closeModal(surpriseModal); });
+goFinalBtn.addEventListener("click", ()=>{
+  closeModal(surpriseModal);
+  goTo(slideCount-1); // final
+});
+
+/* =========================
+   FINAL HEART -> NOTE
+========================= */
+const finalHeart = document.getElementById("finalHeart");
+const noteModal  = document.getElementById("noteModal");
+const closeNote  = document.getElementById("closeNote");
+
+finalHeart.addEventListener("click", (e)=>{
+  burstAt(e.clientX || window.innerWidth/2, e.clientY || window.innerHeight/2, 38);
+  openModal(noteModal);
+});
+closeNote.addEventListener("click", ()=>closeModal(noteModal));
+noteModal.addEventListener("click",(e)=>{ if(e.target===noteModal) closeModal(noteModal); });
+
+/* =========================
+   HEART BURST
+========================= */
+const heartsLayer = document.getElementById("heartsLayer");
+function burstAt(x,y, count=18, small=false){
+  const emojis = ["💙","💗","🤍","💖","💘"];
+  for(let i=0;i<count;i++){
+    const el = document.createElement("div");
+    el.className = "pHeart";
+    el.textContent = emojis[(Math.random()*emojis.length)|0];
+
+    const ang = Math.random()*Math.PI*2;
+    const r = (small? 90: 170) * (0.4 + Math.random()*0.8);
+    const dx = Math.cos(ang) * r;
+    const dy = Math.sin(ang) * r - (small? 30: 70);
+
+    el.style.left = (x + (Math.random()*10-5)) + "px";
+    el.style.top  = (y + (Math.random()*10-5)) + "px";
+    el.style.setProperty("--dx", dx+"px");
+    el.style.setProperty("--dy", dy+"px");
+    el.style.fontSize = (small? (12+Math.random()*10) : (16+Math.random()*16)) + "px";
+
+    heartsLayer.appendChild(el);
+    el.addEventListener("animationend", ()=>el.remove());
+  }
+}
+</script>
+</body>
+</html>
