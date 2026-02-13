@@ -798,30 +798,29 @@
     border-radius: 22px;
   }
 }
-/* WhatsApp alanında yatay kaydırma (mobilde düzgün çalışır) */
 .waGallery{
   width: min(360px, 88%);
   margin: 22px auto 0;
   border-radius: 26px;
-  overflow: hidden;
+
+  display: flex;
+  gap: 16px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+
   box-shadow: 0 30px 80px rgba(0,0,0,.55);
   background: rgba(255,255,255,0.06);
   backdrop-filter: blur(10px);
-}
 
-/* Fotoğrafları yana kaydırılabilir yap */
-.waTrack{
-  display: flex;
-  overflow-x: auto;              /* <-- en kritik */
-  scroll-snap-type: x mandatory; /* <-- kaydırınca otursun */
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;           /* <-- sadece yatay kaydır */
-  scroll-behavior: smooth;
+  scrollbar-width: none;
 }
-
-/* Kaydırma çubuğunu gizle */
-.waTrack::-webkit-scrollbar{ display:none; }
-.waTrack{ scrollbar-width:none; }
+.waGallery::-webkit-scrollbar{
+  display:none;
+}
 
 /* Her foto tek ekrana otursun */
 .waSlide{
@@ -1037,15 +1036,29 @@
     <div class="big reveal">WhatsApp Anıları</div>
     <div class="subtitle reveal">Sağa kaydır… (5 foto)</div>
 
-    <div class="waGallery reveal">
-      <div class="waTrack">
-        <img src="https://files.catbox.moe/j2iscr.JPG" class="waSlide">
-        <img src="https://files.catbox.moe/641p4z.JPG" class="waSlide">
-        <img src="https://files.catbox.moe/k1uy4f.JPG" class="waSlide">
-        <img src="https://files.catbox.moe/jbnu0o.JPG" class="waSlide">
-        <img src="https://files.catbox.moe/gyt9j2.JPG" class="waSlide">
-      </div>
-    </div>
+   <div class="waGallery reveal" id="waGallery">
+
+  <div class="waSlide">
+    <img src="https://files.catbox.moe/j2iscr.JPG">
+  </div>
+
+  <div class="waSlide">
+    <img src="https://files.catbox.moe/641p4z.JPG">
+  </div>
+
+  <div class="waSlide">
+    <img src="https://files.catbox.moe/k1uy4f.JPG">
+  </div>
+
+  <div class="waSlide">
+    <img src="https://files.catbox.moe/jbnu0o.JPG">
+  </div>
+
+  <div class="waSlide">
+    <img src="https://files.catbox.moe/gyt9j2.JPG">
+  </div>
+
+</div>
 
     <div class="tiny reveal">Her mesajın bir sarılma gibi… 💙</div>
 
