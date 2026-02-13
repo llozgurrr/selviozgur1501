@@ -680,41 +680,149 @@
   background:linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.2));
 }
 
-/* Yazı */
+/* ===== ÇOCUKLUK FOTO YAZI BLOĞU ===== */
+
 .overlayText{
   position:absolute;
+  left:50%;
   bottom:30px;
-  left:20px;
-  right:20px;
-  color:white;
-  z-index:2;
-  backdrop-filter:blur(6px);
-  padding:20px;
-  border-radius:15px;
-  background:rgba(0,0,0,0.4);
-  animation:fadeUp 1.8s ease forwards;
+  transform:translateX(-50%);
+  width:min(92%, 550px);
+  padding:28px 22px;
+
+  background:rgba(0,0,0,0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius:24px;
+  text-align:center;
+
+  color:#ffffff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(18px, 4vw, 28px);
+  line-height:1.7;
+
+  box-shadow: 0 25px 70px rgba(0,0,0,0.75);
+  border:1px solid rgba(255,255,255,0.15);
+
   opacity:0;
-  transform:translateY(20px);
+  animation:fadeUp 2s ease forwards;
 }
 
-.overlayText h2{
-  font-family:'Playfair Display', serif;
-  font-size:24px;
-  margin-bottom:10px;
-  color:#0a1f44; /* lacivert */
+/* Lacivert vurgulu kelime */
+.overlayText span{
+  color:#0a1f44;
+  font-weight:600;
 }
 
-.overlayText p{
-  font-size:14px;
-  opacity:0.9;
-}
-
+/* Fade animasyon */
 @keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translate(-50%, 40px);
+  }
   to{
     opacity:1;
-    transform:translateY(0);
+    transform:translate(-50%, 0);
   }
 }
+/* WhatsApp yatay kaydırma */
+.waGallery{
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding:10px 5px;
+  overscroll-behavior-x: contain;
+}
+
+.waGallery::-webkit-scrollbar{
+  height:6px;
+}
+.waGallery::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,.2);
+  border-radius:999px;
+}
+
+.waSlide{
+  flex: 0 0 82%;
+  scroll-snap-align:center;
+}
+
+.waSlide img{
+  width:100%;
+  border-radius:22px;
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+}
+
+/* Mobil daha iyi otursun */
+@media(max-width:520px){
+  .waSlide{ flex-basis:88%; }
+}
+
+/* BU KRİTİK */
+.noPageSwipe{
+  touch-action: pan-x;
+}
+/* ===== DİKEY VIDEO TASARIM ===== */
+
+.videoWrap{
+  width: min(420px, 92%);
+  margin: 20px auto 0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,.65);
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(12px);
+  transition: transform .4s ease;
+}
+
+.videoWrap:hover{
+  transform: scale(1.02);
+}
+
+.videoWrap video{
+  width: 100%;
+  display: block;
+  aspect-ratio: 9 / 16;   /* DİKEY ORAN */
+  object-fit: cover;
+  background: #000;
+}
+
+/* Mobil optimize */
+@media(max-width:520px){
+  .videoWrap{
+    width: 95%;
+    border-radius: 22px;
+  }
+}
+/* ===== WHATSAPP GALERİ ===== */
+
+.waGallery{
+  width: min(340px, 85%);
+  margin: 25px auto 0;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+.waTrack{
+  display: flex;
+  transition: transform .5s ease;
+}
+
+.waSlide{
+  width: 100%;
+  flex-shrink: 0;
+  aspect-ratio: 9 / 16; /* DİKEY ORAN */
+  object-fit: cover;
+  border-radius: 26px;
+}
+
   </style>
 </head>
 
@@ -852,9 +960,8 @@
     <img src="https://files.catbox.moe/gr1bgg.jpg" alt="Çocukluk Fotoğrafımız" class="childPhoto">
 
     <div class="overlayText">
-      <h2>Bazı ruhlar evvelden aşinadır birbirine… 💙</h2>
-      <p>💙</p>
-    </div>
+  “Bazı ruhlar evvelden aşinadır birbirine…”
+</div>
 
   </div>
 </section>
@@ -911,23 +1018,26 @@
         </section>
 
         <!-- Slide 5: WhatsApp 5 foto -->
-        <section class="slide">
-          <div class="card">
-            <div class="big reveal">WhatsApp Anıları</div>
-            <div class="subtitle reveal">Sağa kaydır… (5 foto)</div>
+      <section class="slide noPageSwipe">
+  <div class="card">
 
-            <div class="waGallery reveal">
-              <!-- DEĞİŞTİR: 5 WhatsApp foto linki -->
-              <div class="waSlide"><img src="https://files.catbox.moe/j2iscr.JPG" alt="WA 1"><div class="waCap">1/5</div></div>
-              <div class="waSlide"><img src="https://files.catbox.moe/641p4z.JPG" alt="WA 2"><div class="waCap">2/5</div></div>
-              <div class="waSlide"><img src="https://files.catbox.moe/k1uy4f.JPG" alt="WA 3"><div class="waCap">3/5</div></div>
-              <div class="waSlide"><img src="https://files.catbox.moe/jbnu0o.JPG" alt="WA 4"><div class="waCap">4/5</div></div>
-              <div class="waSlide"><img src="https://files.catbox.moe/gyt9j2.JPG" alt="WA 5"><div class="waCap">5/5</div></div>
-            </div>
+    <div class="big reveal">WhatsApp Anıları</div>
+    <div class="subtitle reveal">Sağa kaydır… (5 foto)</div>
 
-            <div class="tiny reveal">Her mesajın bir sarılma gibi…</div>
-          </div>
-        </section>
+    <div class="waGallery reveal">
+      <div class="waTrack">
+        <img src="https://files.catbox.moe/j2iscr.JPG" class="waSlide">
+        <img src="https://files.catbox.moe/641p4z.JPG" class="waSlide">
+        <img src="https://files.catbox.moe/k1uy4f.JPG" class="waSlide">
+        <img src="https://files.catbox.moe/jbnu0o.JPG" class="waSlide">
+        <img src="https://files.catbox.moe/gyt9j2.JPG" class="waSlide">
+      </div>
+    </div>
+
+    <div class="tiny reveal">Her mesajın bir sarılma gibi… 💙</div>
+
+  </div>
+</section>
 
         <!-- Slide 6: Video -->
         <section class="slide">
@@ -935,12 +1045,12 @@
             <div class="big reveal">Kısa Video</div>
             <div class="subtitle reveal">Bittiğinde bir sürpriz çıkacak…</div>
 
-            <div class="videoWrap reveal">
+           <div class="videoWrap reveal noPageSwipe">
               <!-- DEĞİŞTİR: video link (mp4) -->
               <video id="loveVideo" controls playsinline preload="metadata" poster="https://files.catbox.moe/qzt9ha.png">
                 <source src="https://files.catbox.moe/a4k3t2.mp4" type="video/mp4">
               </video>
-              <div class="videoUnder">Video bitince sürpriz açılacak 💙</div>
+              <div class="videoUnder">Yıldızlar Kadar Öpücük 💙</div>
             </div>
 
             <div class="tiny reveal">Kaydır →</div>
@@ -1365,6 +1475,15 @@ function burstAt(x,y, count=18, small=false){
 
     heartsLayer.appendChild(el);
     el.addEventListener("animationend", ()=>el.remove());
+
+// WhatsApp içinde swipe yapınca sayfa kaymasın
+document.querySelectorAll('.noPageSwipe').forEach(el=>{
+  el.addEventListener('touchstart', e=>e.stopPropagation(), {passive:true});
+  el.addEventListener('touchmove', e=>e.stopPropagation(), {passive:true});
+  el.addEventListener('pointerdown', e=>e.stopPropagation(), {passive:true});
+  el.addEventListener('pointermove', e=>e.stopPropagation(), {passive:true});
+});
+
   }
 }
 </script>
